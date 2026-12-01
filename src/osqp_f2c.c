@@ -1,4 +1,4 @@
-/* OSQP V0.6 -> V1.0 upgrade (2026-07-11) */
+/* OSQP V0.6 -> V1.0.1 upgrade (2026-12-01) */
 
 #include "osqp.h"
 #include "auxil.h"
@@ -70,6 +70,10 @@ OSQPInt osqp_f2c_settings( OSQPFSettings *f_settings, OSQPSettings **settings ){
 
     // allocate space for c settings
 
+    if (*settings != NULL) {
+      OSQPSettings_free(*settings);
+      *settings = NULL;
+    }
     *settings = OSQPSettings_new();
     OSQPSettings *star_settings = *settings;
     star_settings->device = f_settings->device;
@@ -164,13 +168,17 @@ OSQPInt osqp_f2c_solve( OSQPSolver **solver, OSQPInt n, OSQPInt m,
    */ 
 
    /* Setup solver */
-    *solver = NULL;
-   exitflag = osqp_setup(solver, P, q, A, l, u, m, n, settings);
+
+    if (*solver != NULL) {
+       osqp_cleanup(*solver);
+       *solver = NULL;
+    }
+    exitflag = osqp_setup(solver, P, q, A, l, u, m, n, settings);
 
   /* Solve problem */
 
-   OSQPSolver *star_solver = *solver;
-  if (!exitflag) osqp_status = osqp_solve(star_solver);
+    OSQPSolver *star_solver = *solver;
+    if (!exitflag) osqp_status = osqp_solve(star_solver);
 
     if (osqp_status) {
       /*     printf( "osqp_status %7d\n", osqp_status ); */
