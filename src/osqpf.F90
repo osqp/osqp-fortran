@@ -1,4 +1,4 @@
-! OSQP V0.6 -> V1.0 upgrade (2026-07-11)
+! OSQP V0.6 -> V1.0.1 upgrade (2026-12-01)
 
 #include "osqp_configure.h"
 
@@ -271,6 +271,8 @@ CONTAINS
 !  free outstanding pointers
 
   status = osqp_f2c_cleanup( data%c_solver, data%c_settings )
+  data%c_solver = C_NULL_PTR
+  data%c_settings = C_NULL_PTR
   RETURN
 
   END SUBROUTINE OSQP_cleanup
