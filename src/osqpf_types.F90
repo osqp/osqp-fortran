@@ -1,4 +1,4 @@
-! OSQP V0.6 -> V1.0 upgrade (2026-07-11)
+! OSQP V0.6 -> V1.0.1 upgrade (2026-12-01)
 
 #include "osqp_configure.h"
 
@@ -299,8 +299,8 @@ MODULE OSQP_TYPES
 
 !  internal structures
 
-    TYPE ( c_ptr ) :: c_settings
-    TYPE ( c_ptr ) :: c_solver
+    TYPE ( c_ptr ) :: c_settings = C_NULL_PTR
+    TYPE ( c_ptr ) :: c_solver = C_NULL_PTR
 
   END TYPE OSQP_data_type
 
